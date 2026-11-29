@@ -54,6 +54,24 @@ figcaption { text-align: right; margin-top: 7px; color: #5e6982; font-size: 11px
 .caution { margin-top: 14px; padding: 11px 14px; border-left: 3px solid #C8323C; background: #ffffff8c; font-size: 12px; line-height: 1.8; }
 .caution-h { font-weight: 700; color: #C8323C; margin-bottom: 2px; }
 .caution[hidden] { display: none; }
+/* 2026-11-29：メニューと料金。ページの主役なので画像のすぐ下に大きく。地はクリーム、価格は赤の太字 */
+.menu { margin-top: 48px; padding: 30px 34px 28px; background: var(--tint); border-top: 3px solid var(--ink); }
+.menu[hidden] { display: none; }
+.menu .eyebrow { margin-bottom: 4px; }
+.menu > h2 { font-size: clamp(26px,3.2vw,34px); font-weight: 700; letter-spacing: .06em; margin-bottom: 20px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+.menu-group { background: #fff; border: 1px solid #14285a30; border-radius: 6px; padding: 18px 20px 14px; }
+.menu-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.menu-head h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: .05em; }
+.menu-badge { background: var(--red); color: #fff; font: 800 18px/1.3 "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; padding: 4px 14px; border-radius: 99px; white-space: nowrap; }
+.menu-where { margin: 8px 0 0; font: 700 14px/1.6 "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; color: #3d4560; }
+.menu-group ul { list-style: none; margin: 6px 0 0; padding: 0; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+.menu-group li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 9px 0; border-bottom: 1px dashed #14285a30; font-size: 18px; font-weight: 700; }
+.menu-group li:last-child { border-bottom: 0; }
+.menu-dots { flex: 1; border-bottom: 2px dotted #14285a55; transform: translateY(-5px); min-width: 16px; }
+.menu-name { white-space: nowrap; }
+.menu-price { margin-left: auto; color: var(--red); font-weight: 800; font-size: 19px; white-space: nowrap; }
+.menu-note { margin-top: 16px; font-size: 15px; font-weight: 700; }
 /* 2026-11-27：タイムテーブル。ご高齢の方にも読めるよう、ゴシックの太字で大きく */
 .timetable { margin-top: 48px; padding: 30px 34px 26px; background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
 .timetable[hidden] { display: none; }
@@ -125,6 +143,9 @@ figcaption { text-align: right; margin-top: 7px; color: #5e6982; font-size: 11px
   .body-copy { font-size:14px; line-height:2.1; }
   .information { padding:22px 20px 20px; }
   .timetable { margin-top:32px; padding:22px 16px 20px; }
+  .menu { margin-top:32px; padding:22px 14px 20px; }
+  .menu-grid { grid-template-columns:minmax(0,1fr); }
+  .menu-group li { font-size:17px; }
   .tt-list li { grid-template-columns:minmax(0,1fr); padding:12px 10px; }
   .tt-time { font-size:20px; }
   .tt-body strong { font-size:20px; }

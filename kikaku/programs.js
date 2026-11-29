@@ -43,6 +43,61 @@
     caution.hidden = !program.caution;
     if (program.caution) lines("program-caution-text", program.caution, "br");
 
+    // メニューと料金（2026-11-29）
+    const menu = document.getElementById("menu");
+    menu.hidden = !program.menu;
+    const groups = document.getElementById("menu-groups");
+    groups.replaceChildren();
+    if (program.menu) {
+      text("menu-eyebrow", program.menu.eyebrow || "MENU");
+      text("menu-heading", program.menu.heading || "メニュー");
+      const note = document.getElementById("menu-note");
+      note.hidden = !program.menu.note;
+      note.textContent = program.menu.note || "";
+      for (const g of program.menu.groups) {
+        const box = document.createElement("section");
+        box.className = "menu-group";
+        const head = document.createElement("div");
+        head.className = "menu-head";
+        const h = document.createElement("h3");
+        h.textContent = g.name;
+        head.append(h);
+        if (g.price) {
+          const badge = document.createElement("span");
+          badge.className = "menu-badge";
+          badge.textContent = g.price;
+          head.append(badge);
+        }
+        box.append(head);
+        if (g.where) {
+          const where = document.createElement("p");
+          where.className = "menu-where";
+          where.textContent = g.where;
+          box.append(where);
+        }
+        const ul = document.createElement("ul");
+        for (const item of g.items) {
+          const li = document.createElement("li");
+          const name = document.createElement("span");
+          name.className = "menu-name";
+          name.textContent = item.name;
+          li.append(name);
+          if (item.price) {
+            const dots = document.createElement("span");
+            dots.className = "menu-dots";
+            dots.setAttribute("aria-hidden", "true");
+            const price = document.createElement("span");
+            price.className = "menu-price";
+            price.textContent = item.price;
+            li.append(dots, price);
+          }
+          ul.append(li);
+        }
+        box.append(ul);
+        groups.append(box);
+      }
+    }
+
     // タイムテーブル（2026-11-27）
     const tt = document.getElementById("timetable");
     tt.hidden = !program.timetable;
