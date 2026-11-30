@@ -33,6 +33,10 @@
     lines("program-catch", program.catch, "br");
     text("about-heading", program.heading);
     text("program-description", program.description);
+    // 2026-11-30：開催・参加案内の項目が全部そろった企画は、「準備しています」ではなく最新情報の案内にする（本人の指示）
+    const complete = program.rows.every(name => program.information?.[name]);
+    text("coming-eyebrow", complete ? "LATEST INFO" : "COMING SOON");
+    text("coming-heading", complete ? "当日の最新情報は、公式Instagramで。" : "詳しい内容を、準備しています。");
     text("coming-description", program.pending);
     text("coming-status", program.status);
     const image = document.getElementById("program-image");
