@@ -34,11 +34,11 @@
     text("about-heading", program.heading);
     text("program-description", program.description);
     // 2026-11-30：開催・参加案内の項目が全部そろった企画は、「準備しています」ではなく最新情報の案内にする（本人の指示）
-    const complete = program.rows.every(name => program.information?.[name]);
-    text("coming-eyebrow", complete ? "LATEST INFO" : "COMING SOON");
-    text("coming-heading", complete ? "当日の最新情報は、公式Instagramで。" : "詳しい内容を、準備しています。");
-    text("coming-description", program.pending);
-    text("coming-status", program.status);
+    // 2026-12-06：本番が終わったので、どの企画も「ご来場のお礼」と当日の様子の案内にする（準備中・最新情報の文言は使わない）
+    text("coming-eyebrow", "THANK YOU");
+    text("coming-heading", "ご来場、ありがとうございました。");
+    text("coming-description", "2026年12月5日（土）に開催しました。当日の様子は、公式Instagramでご覧いただけます。");
+    text("coming-status", "開催は終了しました");
     const image = document.getElementById("program-image");
     image.src = IMG(key);
     image.alt = program.alt;

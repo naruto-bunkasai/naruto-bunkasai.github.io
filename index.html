@@ -417,6 +417,12 @@
 
   /* 最新情報 */
   .news { background: var(--mist); padding: 26px 0; }
+  /* 2026-12-06：本番が終わったので、開催の概要のすぐ下にお礼を出す */
+  .thanks { background: #F6E3E3; padding: 30px 0; }
+  .thanks .wrap { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 20px; }
+  .thanks h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
+  .thanks p { margin: 0; font-size: 14px; line-height: 1.9; color: var(--navy-soft); }
+  @media (max-width: 720px) { .thanks .wrap { grid-template-columns: 1fr; gap: 10px; } }
   .news .wrap { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; }
   .news h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
   .news p { margin: 0; font-size: 13px; color: var(--navy-soft); }
@@ -644,6 +650,16 @@
     </div>
   </section>
 
+  <section class="thanks" id="thanks" aria-labelledby="thanks-h">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Thank you</span>
+        <h2 id="thanks-h">ご来場、ありがとうございました。</h2>
+      </div>
+      <p>鳴門文化祭 -Berry happy- は、2026年12月5日（土）に開催し、無事に終えることができました。ご来場いただいたみなさま、出演・出店・ご協賛などでご協力いただいたみなさまに、心より感謝申し上げます。</p>
+    </div>
+  </section>
+
   <section class="cats" aria-label="楽しみ方から探す">
     <div class="wrap">
       <p class="lead">楽しみ方から探す<small>押すと、下の「おすすめの企画」がその企画だけになります</small></p>
@@ -817,7 +833,7 @@
         <span class="eyebrow">News</span>
         <h2 id="news-h">文化祭の最新情報</h2>
       </div>
-      <p>当日の様子や変更などの最新情報は、<br>公式Instagramでお知らせします。</p>
+      <p>当日の様子や、これからのお知らせは、<br>公式Instagramでご覧いただけます。</p>
       <a class="btn" href="https://www.instagram.com/naruto_bunkasai/" target="_blank" rel="noopener">Instagramでチェック <span aria-hidden="true">↗</span></a>
     </div>
   </section>
@@ -880,8 +896,8 @@
         <div>
           <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfqFNbywy6Kn0QUGsRWGgqPpG03fE2iNGROHxHiRlJlpFww8A/viewform" target="_blank" rel="noopener">お問い合わせフォーム <span aria-hidden="true">↗</span></a>
           <dl>
-            <!-- 2026-11-29：あずみさん（コア 11/28 21:11）のレンタルスマホの番号。12/5まで使える（貸してもらう条件で、期間を書く） -->
-            <dt>電話</dt><dd><a href="tel:08048618878">080-4861-8878</a>（イベント専用お問い合わせ先・12月5日まで）<br><a href="tel:0886775334">088-677-5334</a>（うずコワーク）</dd>
+            <!-- 2026-12-06：イベント専用の電話（レンタルスマホ、12/5まで）は期間が終わったので外した -->
+            <dt>電話</dt><dd><a href="tel:0886775334">088-677-5334</a>（うずコワーク）</dd>
             <dt>メール</dt><dd><a href="mailto:naruto.bunkasai.uzl@gmail.com">naruto.bunkasai.uzl@gmail.com</a></dd>
           </dl>
         </div>
@@ -1001,7 +1017,7 @@
   (function () {
     const groups = [
       [".pickup .wrap", 0], [".marquee", .1], [".flow .center", 0], [".access .eyebrow", 0], [".access .heading", 0],
-      [".access .cols > *", .12], [".news .wrap > *", .1], [".volunteer .wrap > *", .1], [".faq .eyebrow", 0], [".faq .heading", 0], [".faq details", .08],
+      [".access .cols > *", .12], [".news .wrap > *", .1], [".thanks .wrap > *", .1], [".volunteer .wrap > *", .1], [".faq .eyebrow", 0], [".faq .heading", 0], [".faq details", .08],
       [".cats li", .07], [".contact .wrap > *", .1], [".flow li", .14], [".flow .note", 0]
     ];
     const els = [];
