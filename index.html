@@ -423,6 +423,29 @@
   .thanks h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
   .thanks p { margin: 0; font-size: 14px; line-height: 1.9; color: var(--navy-soft); }
   @media (max-width: 720px) { .thanks .wrap { grid-template-columns: 1fr; gap: 10px; } }
+  /* 2026-12-15：お礼のすぐ下に協賛企業の枠（あずみさん・桜子さん 広報広告班 12/14）。
+     大きさはパンフレットに合わせ、プラチナの亀井組さんを大きく、ゴールドの3社は同じ大きさにそろえる（香川さん・うずコワーク受付 12/01〜12/02）。
+     ゴールドの3社はロゴの縦横比が大きく違う（横長〜縦長の筆文字）ので、枠ではなく面積（約200×72px分）をそろえ、各ロゴの --w・--h に書いた。
+     物品でご協力いただいた2者は、インスタと同じく企業とは分けて小さめに並べる。ロゴはDrive「協賛企業ロゴ」（12/14）から、余白を切って assets/img/sponsors/ に置いた */
+  .sponsors { background: #fff; padding: 40px 0 44px; text-align: center; }
+  .sponsors h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
+  .sponsors .lead { margin: 8px 0 0; font-size: 13.5px; color: var(--navy-soft); }
+  .sponsors ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+  .sponsors li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .sponsors img { object-fit: contain; }
+  .sponsors .name { margin-top: 8px; font-size: 12.5px; color: var(--navy-soft); line-height: 1.5; }
+  .sponsors .platinum { margin-top: 26px; }
+  .sponsors .platinum img { width: 360px; height: 118px; }
+  .sponsors .gold { margin-top: 26px; gap: 22px 44px; }
+  .sponsors .gold img { width: var(--w); height: var(--h); }
+  .sponsors .goods-h { margin: 34px 0 0; font-size: 15px; font-weight: 600; letter-spacing: .04em; }
+  .sponsors .goods { margin-top: 14px; gap: 18px 40px; }
+  .sponsors .goods img { width: 110px; height: 90px; }
+  @media (max-width: 720px) {
+    .sponsors .platinum img { width: 270px; height: 89px; }
+    .sponsors .gold { gap: 18px 24px; }
+    .sponsors .gold img { width: calc(var(--w) * .72); height: calc(var(--h) * .72); }
+  }
   .news .wrap { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; }
   .news h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
   .news p { margin: 0; font-size: 13px; color: var(--navy-soft); }
@@ -660,6 +683,27 @@
     </div>
   </section>
 
+  <section class="sponsors" id="sponsors" aria-labelledby="sponsors-h">
+    <div class="wrap">
+      <span class="eyebrow">Sponsors</span>
+      <h2 id="sponsors-h">ご協賛いただいた企業様</h2>
+      <p class="lead">文化祭の開催にあたり、ご協賛をいただきました。心より御礼申し上げます。</p>
+      <ul class="platinum">
+        <li><img src="assets/img/sponsors/kameigumi.webp" alt="株式会社亀井組" width="900" height="296" loading="lazy"><span class="name">株式会社亀井組</span></li>
+      </ul>
+      <ul class="gold">
+        <li><img style="--w:265px;--h:54px" src="assets/img/sponsors/chugan-shoten.webp" alt="株式会社中岸商店" width="640" height="131" loading="lazy"><span class="name">株式会社中岸商店</span></li>
+        <li><img style="--w:182px;--h:79px" src="assets/img/sponsors/hiroka.webp" alt="株式会社HIROKA" width="640" height="279" loading="lazy"><span class="name">株式会社HIROKA</span></li>
+        <li><img style="--w:112px;--h:128px" src="assets/img/sponsors/sanpachi.webp" alt="有限会社三八" width="419" height="480" loading="lazy"><span class="name">有限会社三八</span></li>
+      </ul>
+      <p class="goods-h">物品でご協力いただいたみなさま</p>
+      <ul class="goods">
+        <li><img src="assets/img/sponsors/image-kichikyoku.webp" alt="いめーじ基地局" width="400" height="322" loading="lazy"><span class="name">いめーじ基地局</span></li>
+        <li><img src="assets/img/sponsors/yamafuji-takekobo.webp" alt="やまふじ竹工房" width="395" height="400" loading="lazy"><span class="name">やまふじ竹工房</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="cats" aria-label="楽しみ方から探す">
     <div class="wrap">
       <p class="lead">楽しみ方から探す<small>押すと、下の「おすすめの企画」がその企画だけになります</small></p>
@@ -699,7 +743,7 @@
     <div class="wrap">
       <div class="center">
         <span class="eyebrow">Day to night</span>
-        <h2 class="heading" id="flow-h">一日まるごと、楽しもう。</h2>
+        <h2 class="heading" id="flow-h">当日の一日の流れ</h2>
       </div>
       <ol>
         <li><div class="t">10:00</div><h3>文化祭スタート</h3><p>遊ぶ、食べる、観る、<br>気になる企画から楽しもう。</p></li>
@@ -841,7 +885,7 @@
   <section class="faq" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <span class="eyebrow">FAQ</span>
-      <h2 class="heading" id="faq-h">来る前に、知っておきたいこと。</h2>
+      <h2 class="heading" id="faq-h">よくある質問</h2>
       <div class="list">
         <details>
           <summary>入場料はかかりますか？</summary>
@@ -929,7 +973,7 @@
       <p class="catch">${k.catch.join("<br>")}</p>
       <p class="desc">${k.card.join("<br>")}</p>
       <dl class="meta">
-        ${meta.map(([t, v]) => `<div><dt>${t}</dt><dd>${v || "順次公開"}</dd></div>`).join("")}
+        ${meta.map(([t, v]) => `<div><dt>${t}</dt><dd>${v || "—"}</dd></div>`).join("")}
       </dl>
       <span class="more"><span>詳しく見る</span><span aria-hidden="true">→</span></span>
     </a>`;
