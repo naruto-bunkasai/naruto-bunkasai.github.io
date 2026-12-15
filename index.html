@@ -446,6 +446,20 @@
     .sponsors .gold { gap: 18px 24px; }
     .sponsors .gold img { width: calc(var(--w) * .72); height: calc(var(--h) * .72); }
   }
+  /* 2026-12-16：お礼と協賛のあいだに当日の写真（あずみさん 広報広告班 12/15 14:28「タイトル「2026年鳴門文化祭」写真だけ貼ってもらいたい」。
+     まとめはインスタに投稿済みなので、説明文は入れない）。写真はLINEのアルバム「ホームページ用写真」（あずみさん・岡本さん・桜子さんが選んだ17枚）。
+     来場者は後ろ姿か手元だけ。並びは昼→夜で、最後のシャボン玉だけを大きくする（4列で17枚だと1枚余るので、2×2マスを使って5行にそろえる）。
+     写真は3:4に切りそろえる。元の写真は assets/img/photos/ に長い辺900px（最後の1枚は1400px）のwebpで置いた */
+  .photos { padding: 44px 0 48px; text-align: center; }
+  .photos h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
+  .photos ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; grid-auto-flow: dense; }
+  .photos li { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px; background: var(--mist); }
+  .photos li.big { grid-column: 3 / span 2; grid-row: 4 / span 2; aspect-ratio: auto; }
+  .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 720px) {
+    .photos ul { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .photos li.big { grid-column: 1 / span 2; grid-row: auto; aspect-ratio: 3 / 4; }
+  }
   .news .wrap { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; }
   .news h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
   .news p { margin: 0; font-size: 13px; color: var(--navy-soft); }
@@ -680,6 +694,32 @@
         <h2 id="thanks-h">ご来場、ありがとうございました。</h2>
       </div>
       <p>鳴門文化祭 -Berry happy- は、2026年12月5日（土）に開催し、無事に終えることができました。ご来場いただいたみなさま、出演・出店・ご協賛などでご協力いただいたみなさまに、心より感謝申し上げます。</p>
+    </div>
+  </section>
+
+  <section class="photos" id="photos" aria-labelledby="photos-h">
+    <div class="wrap">
+      <span class="eyebrow">Photos</span>
+      <h2 id="photos-h">2026年鳴門文化祭</h2>
+      <ul>
+        <li><img src="assets/img/photos/01.webp" alt="縁日の入口の飾り" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/02.webp" alt="射的で遊ぶ来場者" width="900" height="887" loading="lazy"></li>
+        <li><img src="assets/img/photos/03.webp" alt="射的で遊ぶ子ども" width="600" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/04.webp" alt="縁日の紙を手にする来場者" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/05.webp" alt="ハンドメイドワークショップでチャームを作る手元" width="755" height="776" loading="lazy"></li>
+        <li><img src="assets/img/photos/06.webp" alt="ハンドメイドワークショップの作業台" width="506" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/07.webp" alt="ハンドメイドワークショップの材料と作りかけのチャーム" width="721" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/08.webp" alt="ハンドメイド作品の出店" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/09.webp" alt="鉄板で焼く焼きそば" width="685" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/10.webp" alt="いちごの形の寄せ書き" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/11.webp" alt="国旗で飾った校舎の階段" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/12.webp" alt="イルミネーションに包まれたプラネタリウムカフェ" width="563" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/13.webp" alt="夜のとだベリーファームの看板" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/14.webp" alt="点灯式の会場の看板" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/15.webp" alt="点灯式のあとのシャボン玉" width="675" height="900" loading="lazy"></li>
+        <li><img src="assets/img/photos/16.webp" alt="シャボン玉のパフォーマンス" width="675" height="900" loading="lazy"></li>
+        <li class="big"><img src="assets/img/photos/17.webp" alt="シャボン玉に包まれる会場" width="1050" height="1400" loading="lazy"></li>
+      </ul>
     </div>
   </section>
 
