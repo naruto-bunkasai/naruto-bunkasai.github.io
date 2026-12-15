@@ -447,18 +447,20 @@
     .sponsors .gold img { width: calc(var(--w) * .72); height: calc(var(--h) * .72); }
   }
   /* 2026-12-16：お礼と協賛のあいだに当日の写真（あずみさん 広報広告班 12/15 14:28「タイトル「2026年鳴門文化祭」写真だけ貼ってもらいたい」。
-     まとめはインスタに投稿済みなので、説明文は入れない）。写真はLINEのアルバム「ホームページ用写真」（あずみさん・岡本さん・桜子さんが選んだ17枚）。
-     来場者は後ろ姿か手元だけ。並びは昼→夜で、最後のシャボン玉だけを大きくする（4列で17枚だと1枚余るので、2×2マスを使って5行にそろえる）。
-     写真は3:4に切りそろえる。元の写真は assets/img/photos/ に長い辺900px（最後の1枚は1400px）のwebpで置いた */
+     まとめはインスタに投稿済みなので、説明文は入れない）。写真はLINEのアルバム「ホームページ用写真」（あずみさん・岡本さん・桜子さんが選んだ17枚）から、
+     似た写真を1枚にまとめた11枚（射的2枚・ワークショップ3枚・看板2枚・シャボン玉3枚をそれぞれ1枚に）。来場者は後ろ姿か手元だけ。
+     並びは昼→夜。各写真の下に「〇〇の様子」の短いラベルを付けた（来年以降に、どんな企画だったか思い浮かべられるように。本人 12/16）。
+     写真は3:4に切りそろえ、PCは4列・スマホは2列、最後の行は中央寄せ。画像は assets/img/photos/ に長い辺900pxのwebpで置いた */
   .photos { padding: 44px 0 48px; text-align: center; }
   .photos h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
-  .photos ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; grid-auto-flow: dense; }
-  .photos li { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px; background: var(--mist); }
-  .photos li.big { grid-column: 3 / span 2; grid-row: 4 / span 2; aspect-ratio: auto; }
-  .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photos ul { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 12px; }
+  .photos li { width: calc((100% - 36px) / 4); margin: 0; }
+  .photos figure { margin: 0; }
+  .photos img { width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; display: block; border-radius: 4px; background: var(--mist); }
+  .photos figcaption { margin-top: 7px; font-size: 12.5px; line-height: 1.5; color: var(--navy-soft); }
   @media (max-width: 720px) {
-    .photos ul { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    .photos li.big { grid-column: 1 / span 2; grid-row: auto; aspect-ratio: 3 / 4; }
+    .photos ul { gap: 14px 8px; }
+    .photos li { width: calc((100% - 8px) / 2); }
   }
   .news .wrap { display: grid; grid-template-columns: 1fr 1fr auto; align-items: center; gap: 20px; }
   .news h2 { margin: 2px 0 0; font-weight: 600; font-size: 22px; letter-spacing: .04em; }
@@ -702,23 +704,17 @@
       <span class="eyebrow">Photos</span>
       <h2 id="photos-h">2026年鳴門文化祭</h2>
       <ul>
-        <li><img src="assets/img/photos/01.webp" alt="縁日の入口の飾り" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/02.webp" alt="射的で遊ぶ来場者" width="900" height="887" loading="lazy"></li>
-        <li><img src="assets/img/photos/03.webp" alt="射的で遊ぶ子ども" width="600" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/04.webp" alt="縁日の紙を手にする来場者" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/05.webp" alt="ハンドメイドワークショップでチャームを作る手元" width="755" height="776" loading="lazy"></li>
-        <li><img src="assets/img/photos/06.webp" alt="ハンドメイドワークショップの作業台" width="506" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/07.webp" alt="ハンドメイドワークショップの材料と作りかけのチャーム" width="721" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/08.webp" alt="ハンドメイド作品の出店" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/09.webp" alt="鉄板で焼く焼きそば" width="685" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/10.webp" alt="いちごの形の寄せ書き" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/11.webp" alt="国旗で飾った校舎の階段" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/12.webp" alt="イルミネーションに包まれたプラネタリウムカフェ" width="563" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/13.webp" alt="夜のとだベリーファームの看板" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/14.webp" alt="点灯式の会場の看板" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/15.webp" alt="点灯式のあとのシャボン玉" width="675" height="900" loading="lazy"></li>
-        <li><img src="assets/img/photos/16.webp" alt="シャボン玉のパフォーマンス" width="675" height="900" loading="lazy"></li>
-        <li class="big"><img src="assets/img/photos/17.webp" alt="シャボン玉に包まれる会場" width="1050" height="1400" loading="lazy"></li>
+        <li><figure><img src="assets/img/photos/01.webp" alt="縁日の入口" width="675" height="900" loading="lazy"><figcaption>縁日の入口</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/02.webp" alt="縁日の射的の様子" width="600" height="900" loading="lazy"><figcaption>縁日の射的の様子</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/03.webp" alt="縁日の恋みくじ" width="675" height="900" loading="lazy"><figcaption>縁日の恋みくじ</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/04.webp" alt="ハンドメイドワークショップの様子" width="721" height="900" loading="lazy"><figcaption>ハンドメイドワークショップの様子</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/05.webp" alt="ハンドメイド作品の出店" width="675" height="900" loading="lazy"><figcaption>ハンドメイド作品の出店</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/06.webp" alt="焼きそばの模擬店" width="685" height="900" loading="lazy"><figcaption>焼きそばの模擬店</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/07.webp" alt="いちごの寄せ書き" width="675" height="900" loading="lazy"><figcaption>いちごの寄せ書き</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/08.webp" alt="国旗で飾った階段" width="675" height="900" loading="lazy"><figcaption>国旗で飾った階段</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/09.webp" alt="プラネタリウムカフェの様子" width="563" height="900" loading="lazy"><figcaption>プラネタリウムカフェの様子</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/10.webp" alt="点灯式の会場の様子" width="675" height="900" loading="lazy"><figcaption>点灯式の会場の様子</figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/11.webp" alt="点灯式のあとのバブルショー" width="675" height="900" loading="lazy"><figcaption>点灯式のあとのバブルショー</figcaption></figure></li>
       </ul>
     </div>
   </section>
